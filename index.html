@@ -14,27 +14,30 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://echanhe.github.io/">
 
-<!-- Favicon: YHE over sea with a strip of sand, as a data URI, no file needed. -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><clipPath id='c'><rect width='64' height='64' rx='14'/></clipPath><linearGradient id='h' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%233fa9c9'/><stop offset='1' stop-color='%230a6f8f'/></linearGradient></defs><g clip-path='url(%23c)'><rect width='64' height='64' fill='url(%23h)'/><path d='M0 52 Q16 48 32 52 T64 52 V64 H0Z' fill='%23f3e6cc'/></g><text x='32' y='35' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%23ffffff' text-anchor='middle'>YHE</text></svg>">
+<!-- Favicon: YHE over a sky that warms to alpenglow, above snow peaks. Data URI, no file needed. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><clipPath id='c'><rect width='64' height='64' rx='14'/></clipPath><linearGradient id='h' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230b7fc0'/><stop offset='0.7' stop-color='%238fc3ea'/><stop offset='1' stop-color='%23f8b8a8'/></linearGradient></defs><g clip-path='url(%23c)'><rect width='64' height='64' fill='url(%23h)'/><path d='M0 64 V54 L14 44 L24 50 L38 38 L52 50 L64 44 V64Z' fill='%23ffffff'/><path d='M38 38 L52 50 L46 47Z' fill='%23f8a69a'/></g><text x='32' y='31' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%23ffffff' text-anchor='middle'>YHE</text></svg>">
 
 <style>
 /* ============================================================
    1. DESIGN TOKENS — change colours/fonts here, nowhere else
    ============================================================ */
 :root {
-  /* Palette: "coral reef". --pop is decoration only (the short rule under the name) —
-     never text, buttons or links. */
+  /* Palette: "alpine dawn" (2026-11-18; was "coral reef" with --accent #0a6f8f).
+     Sky blue, alpenglow coral, snow-white page. Same tokens as colour_scheme.
+     --pop is decoration only (the short rule under the name) — never text, buttons or links. */
   --bg:         #f8f7f3;
   --surface:    #ffffff;
   --border:     #e3e0d6;
   --text:       #102530;
   --text-soft:  #4d5f67;
   --text-faint: #5f7077;   /* audit value #63747b gave 4.35:1 on --tag-bg (chips) */
-  --accent:     #0a6f8f;
-  --accent-bg:  #e4f3f7;
+  --accent:     #0a6fa8;   /* text step of sky #0b7fc0: 5.09:1 on --bg */
+  --accent-bg:  #e6f2fc;
   --tag-bg:     #eef3f3;
   --pop:        #f26b5b;
   --deco:       #8fd3ea;   /* light sky: lines and dots only, never text */
+  --wash-top:   #e3effb;   /* header: clear sky … */
+  --wash-mid:   #fbebe5;   /* … alpenglow … then --bg (snow) */
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-sans:  ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
@@ -51,11 +54,13 @@
     --text:       #e8f0f2;
     --text-soft:  #a2b7bd;
     --text-faint: #83999f;   /* audit value #7f959c gave 4.41:1 on --tag-bg */
-    --accent:     #74d0e6;
-    --accent-bg:  #12343f;
+    --accent:     #80c7f8;
+    --accent-bg:  #183043;
     --tag-bg:     #15303a;
     --pop:        #ff8577;
     --deco:       #2f7d94;
+    --wash-top:   #172c44;
+    --wash-mid:   #2a2635;
   }
 }
 :root[data-theme="dark"] {
@@ -65,11 +70,13 @@
   --text:       #e8f0f2;
   --text-soft:  #a2b7bd;
   --text-faint: #83999f;
-  --accent:     #74d0e6;
-  --accent-bg:  #12343f;
+  --accent:     #80c7f8;
+  --accent-bg:  #183043;
   --tag-bg:     #15303a;
   --pop:        #ff8577;
   --deco:       #2f7d94;
+  --wash-top:   #172c44;
+  --wash-mid:   #2a2635;
 }
 
 /* ============================================================
@@ -97,8 +104,8 @@ p { max-width: var(--measure); }
    3. HEADER
    ============================================================ */
 header { padding: 56px 0 28px;
-         /* faint shallow-water wash that fades into the page */
-         background: linear-gradient(180deg, var(--accent-bg) 0%, var(--bg) 100%); }
+         /* faint dawn sky: clear blue, a band of alpenglow, then the snow-white page */
+         background: linear-gradient(180deg, var(--wash-top) 0%, var(--wash-mid) 62%, var(--bg) 100%); }
 .masthead { display: flex; gap: 26px; align-items: flex-start; }
 .portrait {
   flex: 0 0 96px; width: 96px; height: 96px; border-radius: 50%;
